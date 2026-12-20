@@ -41,12 +41,14 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 #arw.top{bottom:auto;top:calc(6px + env(safe-area-inset-top));flex-direction:column-reverse;--ax:88%}
 #arw.top svg{transform:rotate(180deg)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#inst{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:none;align-items:center;gap:6px;background:#ffd166;color:#3a2c00;border:0;border-radius:22px;padding:8px 12px;font:700 13px inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#inst i{font-style:normal;opacity:.6;padding-right:6px;border-right:1px solid rgba(0,0,0,.2);margin-right:2px}
 #ok{position:fixed;inset:auto 12px calc(14px + env(safe-area-inset-bottom)) 12px;background:#1e7b3e;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9;text-align:center}
 </style>
 </head>
 <body>
-<iframe id="f" allow="clipboard-read; clipboard-write" title="منصة متابعة رصد الدرجات"></iframe>
-<div id="ld"><img src="icon-180.png" alt=""><div>منصة متابعة رصد الدرجات</div><div style="opacity:.8;font-size:13px">جاري التحميل…</div><a id="lk" href="https://script.google.com/macros/s/AKfycbxLznH4XsLw_W9fKvQlESyu4vrF8IfdDrA2k658jJ9gAO7HvhF91TiThk9YSAB7v0rpcQ/exec">لم تُفتح؟ اضغط هنا</a></div>
+<iframe id="f" allow="clipboard-read; clipboard-write" title="منصة تقويم الأداء المعرفي والمهاري"></iframe>
+<div id="ld"><img src="icon-180.png" alt=""><div>منصة تقويم الأداء المعرفي والمهاري</div><div style="opacity:.8;font-size:13px">جاري التحميل…</div><a id="lk" href="https://script.google.com/macros/s/AKfycbxLznH4XsLw_W9fKvQlESyu4vrF8IfdDrA2k658jJ9gAO7HvhF91TiThk9YSAB7v0rpcQ/exec">لم تُفتح؟ اضغط هنا</a></div>
 
 <!-- شاشة التثبيت على الآيفون (Safari) -->
 <div class="scr" id="iosI">
@@ -92,6 +94,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 
 <div id="arw"><div class="lbl">اضغط زر <b>≡</b> أو <b>⋯</b> هنا ← ثم «مشاركة» ← ثم «إضافة إلى الشاشة الرئيسية»</div><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></div></div>
 <div id="ok"></div>
+<button id="inst" onclick="guide()">📲 إضافة للشاشة الرئيسية <i onclick="event.stopPropagation();this.parentNode.style.display='none'">✕</i></button>
 
 <script>
 var URL_APP="https://script.google.com/macros/s/AKfycbxLznH4XsLw_W9fKvQlESyu4vrF8IfdDrA2k658jJ9gAO7HvhF91TiThk9YSAB7v0rpcQ/exec";
@@ -106,7 +109,9 @@ var lsGet=function(k){try{return localStorage.getItem(k);}catch(e){return null;}
 function openApp(){ ["iosI","inApp","andI"].forEach(function(i){$(i).style.display="none";}); $("arw").style.display="none";
   var f=$("f"), ld=$("ld"); ld.style.display="flex"; f.style.display="block"; f.src=URL_APP;
   f.onload=function(){ld.style.opacity="0";setTimeout(function(){ld.style.display="none";},450);};
-  setTimeout(function(){$("lk").style.display="block";},15000); }
+  setTimeout(function(){$("lk").style.display="block";},15000);
+  if(!standalone&&(iOS||android)) $("inst").style.display="flex"; }
+function guide(){ lsSet("skipInstall","0"); location.href=location.pathname+"?install"; }
 function skip(){ lsSet("skipInstall",String(Date.now())); openApp(); }
 function toast(t){ var o=$("ok"); o.textContent=t; o.style.display="block"; setTimeout(function(){o.style.display="none";},3500); }
 function cpLink(){ var l=location.href.split("#")[0]; if(navigator.clipboard) navigator.clipboard.writeText(l).then(function(){toast("تم نسخ الرابط — افتح Safari والصقه في شريط العنوان");},function(){prompt("انسخ الرابط:",l);}); else prompt("انسخ الرابط:",l); }
