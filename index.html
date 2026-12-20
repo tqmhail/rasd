@@ -37,6 +37,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 #arw svg{width:44px;height:44px}
 #arw.top{bottom:auto;top:calc(6px + env(safe-area-inset-top));left:auto;right:18px;transform:none;flex-direction:column-reverse}
 #arw.top svg{transform:rotate(180deg)}
+#arw.r26{left:auto;right:26%;transform:none}
 @keyframes bob{0%,100%{margin-bottom:0}50%{margin-bottom:12px}}
 #ok{position:fixed;inset:auto 12px calc(14px + env(safe-area-inset-bottom)) 12px;background:#1e7b3e;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9;text-align:center}
 </style>
@@ -51,9 +52,10 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
   <h1>ثبّت «متابعة الرصد» على جوالك</h1>
   <div class="sub">ثلاث خطوات بسيطة وتظهر الأيقونة على الشاشة الرئيسية — وتفتح المنصة بملء الشاشة</div>
   <div class="steps">
-    <div class="st"><span class="n">1</span><span>اضغط زر المشاركة <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> <span id="where">في أسفل الشاشة</span></span></div>
+    <div class="st"><span class="n">1</span><span id="s1">اضغط زر المشاركة <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> <span id="where">في أسفل الشاشة</span></span></div>
     <div class="st"><span class="n">2</span><span>مرّر للأسفل واختر <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b2a" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> إضافة إلى الشاشة الرئيسية</span></span></div>
     <div class="st"><span class="n">3</span><span>اضغط <span class="k">إضافة</span> في الأعلى — ثم افتح المنصة من الأيقونة الجديدة</span></div>
+    <div class="st" id="s4" style="display:none;font-size:13.5px;color:#5b6b68"><span class="n" style="background:#c98a00">!</span><span>إذا لم تجد «إضافة إلى الشاشة الرئيسية» في القائمة، اضغط <span class="k">عرض المزيد</span> أو مرّر القائمة للأسفل</span></div>
   </div>
   <button class="btn b2" onclick="skip()">المتابعة في المتصفح دون تثبيت</button>
   <div class="note">بعد التثبيت افتح المنصة دائماً من الأيقونة على الشاشة الرئيسية.</div>
@@ -111,6 +113,10 @@ if(standalone||(!iOS&&!android)||recentSkip&&!/[?&]install/.test(location.search
 else if(iOS&&inApp){ $("inApp").style.display="flex"; }
 else if(iOS){ $("iosI").style.display="flex"; var a=$("arw");
   if(iPad||/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="top"; $("where").textContent=iPad?"في أعلى الشاشة":"في شريط العنوان"; }
+  var sv=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
+  /* iOS 26 فما بعد: زر المشاركة داخل قائمة ⋯ بجانب شريط العنوان */
+  if(sv>=26&&!iPad&&!/CriOS|FxiOS|EdgiOS/.test(ua)){ $("s1").innerHTML='اضغط زر <span class="k">⋯</span> أو <span class="k">≡</span> بجانب شريط العنوان في الأسفل، ثم اختر <span class="k">مشاركة</span>'; a.className="r26"; a.firstChild.textContent="اضغط هنا ثم «مشاركة»"; }
+  $("s4").style.display="flex";
   a.style.display="flex"; }
 else { $("andI").style.display="flex"; var dp=null;
   window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); dp=e; $("andBtn").style.display="block"; $("andSteps").style.display="none"; });
