@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 #ld{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f5c4d;color:#fff;transition:opacity .4s;z-index:5}
 #ld img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #ld a{color:#ffd166;font-size:14px;display:none}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(170deg,#0f5c4d,#0b4a3e 60%,#083b31);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px calc(130px + env(safe-area-inset-bottom));z-index:6;text-align:center}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(170deg,#0f5c4d,#0b4a3e 60%,#083b31);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px calc(170px + env(safe-area-inset-bottom));z-index:6;text-align:center}
 .scr img.ic{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:8px}
 .scr h1{font-size:22px;margin:14px 0 4px}
 .scr .sub{opacity:.85;font-size:14px;margin-bottom:18px}
@@ -33,12 +33,14 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 .b1{background:#ffd166;color:#3a2c00}
 .b2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
 .note{font-size:12.5px;opacity:.8;margin-top:12px;max-width:420px;line-height:1.8}
-#arw{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;flex-direction:column;align-items:center;color:#ffd166;font-weight:700;font-size:14px;z-index:7;animation:bob 1.1s ease-in-out infinite;pointer-events:none}
-#arw svg{width:44px;height:44px}
-#arw.top{bottom:auto;top:calc(6px + env(safe-area-inset-top));left:auto;right:18px;transform:none;flex-direction:column-reverse}
+#arw{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:center;z-index:7;pointer-events:none;--ax:50%}
+#arw .lbl{background:#ffd166;color:#3a2c00;font-weight:700;font-size:13.5px;line-height:1.7;border-radius:12px;padding:6px 12px;margin:0 12px;box-shadow:0 4px 14px rgba(0,0,0,.3);text-align:center}
+#arw .ar{width:100%;direction:ltr;box-sizing:border-box;padding-left:calc(var(--ax) - 22px);color:#ffd166;animation:bob 1.1s ease-in-out infinite}
+#arw svg{width:44px;height:44px;display:block}
+#arw.r26{--ax:65%}
+#arw.top{bottom:auto;top:calc(6px + env(safe-area-inset-top));flex-direction:column-reverse;--ax:88%}
 #arw.top svg{transform:rotate(180deg)}
-#arw.r26{left:auto;right:26%;transform:none}
-@keyframes bob{0%,100%{margin-bottom:0}50%{margin-bottom:12px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 #ok{position:fixed;inset:auto 12px calc(14px + env(safe-area-inset-bottom)) 12px;background:#1e7b3e;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:none;z-index:9;text-align:center}
 </style>
 </head>
@@ -88,7 +90,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
   <button class="btn b2" onclick="skip()">المتابعة في المتصفح دون تثبيت</button>
 </div>
 
-<div id="arw"><span>زر ≡ أو ⋯ هنا</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></div>
+<div id="arw"><div class="lbl">اضغط زر <b>≡</b> أو <b>⋯</b> هنا ← ثم «مشاركة» ← ثم «إضافة إلى الشاشة الرئيسية»</div><div class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></div></div>
 <div id="ok"></div>
 
 <script>
@@ -115,7 +117,6 @@ else if(iOS){ $("iosI").style.display="flex"; var a=$("arw");
   if(iPad||/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="top"; $("where").textContent=iPad?"في أعلى الشاشة":""; }
   var sv=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
   if(sv>=26&&!iPad&&!/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="r26"; }
-  a.firstChild.textContent="زر ≡ أو ⋯ هنا";
   a.style.display="flex"; }
 else { $("andI").style.display="flex"; var dp=null;
   window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); dp=e; $("andBtn").style.display="block"; $("andSteps").style.display="none"; });
