@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>متابعة الرصد</title>
+<title>تقويم الأداء المعرفي والمهاري</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="متابعة الرصد">
+<meta name="apple-mobile-web-app-title" content="تقويم الأداء المعرفي والمهاري">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0f5c4d">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 #ld{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f5c4d;color:#fff;transition:opacity .4s;z-index:5}
 #ld img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #ld a{color:#ffd166;font-size:14px;display:none}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(170deg,#0f5c4d,#0b4a3e 60%,#083b31);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px calc(110px + env(safe-area-inset-bottom));z-index:6;text-align:center}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(170deg,#0f5c4d,#0b4a3e 60%,#083b31);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 22px calc(130px + env(safe-area-inset-bottom));z-index:6;text-align:center}
 .scr img.ic{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:8px}
 .scr h1{font-size:22px;margin:14px 0 4px}
 .scr .sub{opacity:.85;font-size:14px;margin-bottom:18px}
@@ -49,13 +49,13 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 <!-- شاشة التثبيت على الآيفون (Safari) -->
 <div class="scr" id="iosI">
   <img class="ic" src="icon-180.png" alt="">
-  <h1>ثبّت «متابعة الرصد» على جوالك</h1>
-  <div class="sub">ثلاث خطوات بسيطة وتظهر الأيقونة على الشاشة الرئيسية — وتفتح المنصة بملء الشاشة</div>
+  <h1>ثبّت «تقويم الأداء المعرفي والمهاري» على جوالك</h1>
+  <div class="sub">أربع خطوات بسيطة وتظهر الأيقونة على الشاشة الرئيسية — وتفتح المنصة بملء الشاشة</div>
   <div class="steps">
-    <div class="st"><span class="n">1</span><span id="s1">اضغط زر المشاركة <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> <span id="where">في أسفل الشاشة</span></span></div>
-    <div class="st"><span class="n">2</span><span>مرّر للأسفل واختر <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b2a" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> إضافة إلى الشاشة الرئيسية</span></span></div>
-    <div class="st"><span class="n">3</span><span>اضغط <span class="k">إضافة</span> في الأعلى — ثم افتح المنصة من الأيقونة الجديدة</span></div>
-    <div class="st" id="s4" style="display:none;font-size:13.5px;color:#5b6b68"><span class="n" style="background:#c98a00">!</span><span>إذا لم تجد «إضافة إلى الشاشة الرئيسية» في القائمة، اضغط <span class="k">عرض المزيد</span> أو مرّر القائمة للأسفل</span></div>
+    <div class="st"><span class="n">1</span><span>اضغط زر <span class="k">≡</span> أو <span class="k">⋯</span> بجانب شريط العنوان <span id="where">في الأسفل</span></span></div>
+    <div class="st"><span class="n">2</span><span>اختر <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> مشاركة</span><br><small style="color:#5b6b68">إن كان زر المشاركة <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> ظاهراً أسفل الشاشة فاضغطه مباشرة</small></span></div>
+    <div class="st"><span class="n">3</span><span>مرّر للأسفل واختر <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#1d2b2a" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg> إضافة إلى الشاشة الرئيسية</span><br><small style="color:#5b6b68">إن لم تجده اضغط «عرض المزيد»</small></span></div>
+    <div class="st"><span class="n">4</span><span>اضغط <span class="k">إضافة</span> في الأعلى — ثم افتح المنصة من الأيقونة الجديدة</span></div>
   </div>
   <button class="btn b2" onclick="skip()">المتابعة في المتصفح دون تثبيت</button>
   <div class="note">بعد التثبيت افتح المنصة دائماً من الأيقونة على الشاشة الرئيسية.</div>
@@ -78,7 +78,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
 <!-- شاشة أندرويد -->
 <div class="scr" id="andI">
   <img class="ic" src="icon-180.png" alt="">
-  <h1>ثبّت «متابعة الرصد» على جوالك</h1>
+  <h1>ثبّت «تقويم الأداء المعرفي والمهاري» على جوالك</h1>
   <div class="sub">تظهر الأيقونة على الشاشة الرئيسية وتفتح المنصة كتطبيق</div>
   <button class="btn b1" id="andBtn" style="display:none">⬇ تثبيت التطبيق</button>
   <div class="steps" id="andSteps">
@@ -88,7 +88,7 @@ html,body{margin:0;height:100%;background:#f4f7f6;font-family:-apple-system,"SF 
   <button class="btn b2" onclick="skip()">المتابعة في المتصفح دون تثبيت</button>
 </div>
 
-<div id="arw"><span>زر المشاركة هنا</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></div>
+<div id="arw"><span>زر ≡ أو ⋯ هنا</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M6 13l6 6 6-6"/></svg></div>
 <div id="ok"></div>
 
 <script>
@@ -112,11 +112,10 @@ var sk=+lsGet("skipInstall")||0, recentSkip=Date.now()-sk<7*864e5;
 if(standalone||(!iOS&&!android)||recentSkip&&!/[?&]install/.test(location.search)){ openApp(); }
 else if(iOS&&inApp){ $("inApp").style.display="flex"; }
 else if(iOS){ $("iosI").style.display="flex"; var a=$("arw");
-  if(iPad||/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="top"; $("where").textContent=iPad?"في أعلى الشاشة":"في شريط العنوان"; }
+  if(iPad||/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="top"; $("where").textContent=iPad?"في أعلى الشاشة":""; }
   var sv=+((ua.match(/Version\/(\d+)/)||[])[1]||0);
-  /* iOS 26 فما بعد: زر المشاركة داخل قائمة ⋯ بجانب شريط العنوان */
-  if(sv>=26&&!iPad&&!/CriOS|FxiOS|EdgiOS/.test(ua)){ $("s1").innerHTML='اضغط زر <span class="k">⋯</span> أو <span class="k">≡</span> بجانب شريط العنوان في الأسفل، ثم اختر <span class="k">مشاركة</span>'; a.className="r26"; a.firstChild.textContent="اضغط هنا ثم «مشاركة»"; }
-  $("s4").style.display="flex";
+  if(sv>=26&&!iPad&&!/CriOS|FxiOS|EdgiOS/.test(ua)){ a.className="r26"; }
+  a.firstChild.textContent="زر ≡ أو ⋯ هنا";
   a.style.display="flex"; }
 else { $("andI").style.display="flex"; var dp=null;
   window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); dp=e; $("andBtn").style.display="block"; $("andSteps").style.display="none"; });
